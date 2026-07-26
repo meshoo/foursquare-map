@@ -8,3 +8,4 @@ import/*
 *.db-shm
 *.zip
 .env
+*.log
