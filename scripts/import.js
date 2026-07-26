@@ -28,7 +28,7 @@ try {
     console.log(
         `[import] Done. Files processed: ${summary.filesProcessed}, ` +
         `items seen: ${summary.itemsSeen}, upserted: ${summary.itemsUpserted}, ` +
-        `skipped: ${summary.itemsSkipped}`
+        `skipped: ${summary.itemsSkipped}, coordinates corrected: ${summary.coordinatesCorrected}`
     );
 } catch (err) {
     console.error(`[import] Failed: ${err.message}`);
