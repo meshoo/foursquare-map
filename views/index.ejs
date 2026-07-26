@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Foursquare Check-in Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header id="toolbar">
+        <h1>Foursquare Check-ins</h1>
+        <div id="controls">
+            <input type="text" id="search" placeholder="Search venue name...">
+            <label>From <input type="date" id="dateFrom"></label>
+            <label>To <input type="date" id="dateTo"></label>
+            <button id="clearFilters" type="button">Clear</button>
+        </div>
+        <div id="summary">
+            <span id="visibleCount"><%= stats.count %></span> of <%= stats.count %> check-ins
+            <% if (stats.earliest && stats.latest) { %>
+                &middot; <%= stats.earliest.slice(0, 10) %> to <%= stats.latest.slice(0, 10) %>
+            <% } %>
+            <% if (lastImport) { %>
+                &middot; last imported <%= lastImport.imported_at.slice(0, 10) %>
+            <% } %>
+        </div>
+    </header>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script>
+        window.MAP_CENTER = [<%= center.lat %>, <%= center.lng %>];
+        window.MAP_ZOOM = <%= zoom %>;
+        window.MAP_CENTER_OVERRIDDEN = <%= centerOverridden %>;
+    </script>
+    <script src="/js/map.js"></script>
+</body>
+</html>
