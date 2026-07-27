@@ -95,4 +95,8 @@ directly to the public internet.
 
 ## License
 
-MIT
+MIT — this applies to the foursquare-map codebase only. It does not grant
+any rights to Foursquare's data, trademarks, or branding. Any check-in data
+you import remains yours and stays subject to Foursquare's own terms of
+service; this project is not affiliated with, endorsed by, or sponsored by
+Foursquare.

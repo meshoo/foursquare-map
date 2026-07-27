@@ -45,15 +45,15 @@ hardcoded into the app itself.
    "only import new records since last time" logic — there's no source of
    incremental data to key off, and full-export upsert is already cheap at
    this scale.
-4. **Single container, no worker/collector process.** Unlike ClaudeAWGraphs
-   (which has a cron collector), this app has no background job at all —
-   import is a manually-triggered CLI script, not a scheduled task.
+4. **Single container, no worker/collector process.** This app has no
+   background job at all — import is a manually-triggered CLI script, not a
+   scheduled task or cron collector.
 5. **Generic by construction — this is a public repo.** No hardcoded city,
    coordinates, VM name, or GCP project anywhere in `src/`, `views/`, or
-   `public/`. Michael's own deployment specifics belong only in
-   `infrastructure/setup-gcp.sh`, which is explicitly labeled as one
-   example, not the primary supported path (that's the README's Docker
-   section, which works on any host).
+   `public/`. Any author-specific deployment specifics belong only in
+   `infrastructure/setup-gcp.sh`, which uses placeholder values and is
+   explicitly labeled as one example, not the primary supported path
+   (that's the README's Docker section, which works on any host).
 
 ## File Map
 
@@ -71,7 +71,7 @@ scripts/import.js               CLI wrapper: node scripts/import.js <path>
 views/index.ejs                 Map shell page
 public/style.css                All CSS
 public/js/map.js                Leaflet init, fetch-once, client-side search/filter
-infrastructure/setup-gcp.sh     Michael's own reference deployment (example only)
+infrastructure/setup-gcp.sh     Example GCP VM deployment (placeholder values, example only)
 infrastructure/update.sh        Generic VM-side update script (git pull, rebuild, restart)
 ```
 
