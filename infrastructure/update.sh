@@ -8,7 +8,7 @@ set -euo pipefail
 PORT="${PORT:-3001}"
 
 echo "==> Pulling latest code"
-git pull origin main
+git pull origin master
 
 echo "==> Rebuilding and restarting container"
 docker compose build --no-cache

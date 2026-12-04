@@ -9,3 +9,6 @@ import/*
 *.zip
 .env
 *.log
+
+# Host-specific compose overrides (GCP metadata DNS, etc.)
+docker-compose.override.yml
