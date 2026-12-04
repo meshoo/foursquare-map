@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "adm-zip": "^0.6.0",
-    "better-sqlite3": "^12.11.1",
+    "better-sqlite3": "^13.2.0",
     "compression": "^1.7.5",
     "dotenv": "^16.4.7",
     "ejs": "^3.1.10",
